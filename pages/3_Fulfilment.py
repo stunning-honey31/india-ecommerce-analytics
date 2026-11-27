@@ -8,7 +8,7 @@ df = get_cancellation_by_fulfilment()
 
 st.subheader("Cancellations rate by Fulfilment Type")
 st.plotly_chart(
-    px.bar(df, x="fulfilment", y="cancle_rate_pct", text="cancle_rate_pct"),
+        px.bar(df, x="fulfilment", y="cancel_rate_pct", text="cancel_rate_pct"),
     use_container_width=True,
 )
 st.dataframe(df, use_container_width=True)

@@ -1,10 +1,10 @@
 import streamlit as st
 import plotly.express as px
-from services.sales import get_orders_by_state
+from services.sales import get_order_by_state
 
 st.title("Geography")
 
-df = get_orders_by_state()
+df = get_order_by_state()
 
 st.subheader("Top 15 States by Orders")
 top = df.head(15)

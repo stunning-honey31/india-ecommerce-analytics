@@ -1,6 +1,8 @@
+import streamlit as st
 import pandas as pd
 from services.db import get_connection
 
+@st.cache_data
 def get_revenue_by_month(state=None):
     query = """
         SELECT strftime('%Y-%m', o.order_date) AS month,
@@ -17,6 +19,7 @@ def get_revenue_by_month(state=None):
     conn.close()
     return df
 
+@st.cache_data
 def get_top_categories(limit=10):
     query = """
         SELECT p.category, SUM(oi.amount) AS revenue
@@ -31,6 +34,7 @@ def get_top_categories(limit=10):
     conn.close()
     return df
 
+@st.cache_data
 def get_kpis():
     query = """
         SELECT COUNT(DISTINCT o.order_id) AS total_orders,
@@ -45,6 +49,7 @@ def get_kpis():
     conn.close()
     return df
 
+@st.cache_data
 def get_order_by_state():
     query = """
         SELECT o.ship_state,
@@ -61,6 +66,7 @@ def get_order_by_state():
     conn.close()
     return df
 
+@st.cache_data
 def get_cancellation_by_fulfilment():
     query = """
         SELECT fulfilment,
@@ -76,7 +82,7 @@ def get_cancellation_by_fulfilment():
     conn.close()
     return df
 
-
+@st.cache_data
 def get_order_by_id(order_id):
     query = """
         SELECT o.order_id, o.order_date, o.status, o.ship_city, o.ship_state,
@@ -88,5 +94,30 @@ def get_order_by_id(order_id):
     """
     conn = get_connection()
     df = pd.read_sql_query(query, conn, params=(order_id,))
+    conn.close()
+    return df
+
+@st.cache_data
+def get_states():
+    conn = get_connection()
+    rows = conn.execute(
+        "SELECT DISTINCT ship_state FROM orders "
+        "WHERE ship_state IS NOT NULL ORDER BY ship_state"
+    ).fetchall()
+    conn.close()
+    return [r[0] for r in rows]
+
+@st.cache_data
+def get_size_distribution():
+    query = """
+        SELECT p.size, SUM(oi.qty) AS units
+        FROM order_items oi
+        JOIN products p ON oi.sku = p.sku
+        WHERE p.size IS NOT NULL
+        GROUP BY p.size
+        ORDER BY units DESC
+    """
+    conn = get_connection()
+    df = pd.read_sql_query(query, conn)
     conn.close()
     return df

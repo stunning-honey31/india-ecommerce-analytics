@@ -1,10 +1,13 @@
 import sqlite3
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
+DB_PATH = Path(__file__).resolve().parent.parent / "db" / "shop.db"
 
 def get_connection():
-    return sqlite3.connect("db/shop.db", check_same_thread=False)
+    return sqlite3.connect(DB_PATH, check_same_thread=False)
 
 
 @st.cache_data

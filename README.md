@@ -1,1 +1,97 @@
 # India E-Commerce Analytics
+
+An interactive dashboard for exploring Indian e-commerce sales, built with Python, SQLite and Streamlit. Raw sales data is cleaned with pandas, stored in a normalized SQL database, queried through a service layer, and shown in a multipage Streamlit app.
+
+**Live app:** http://localhost:8501/
+
+![Overview](docs/overview.png)
+
+## Features
+
+- Sales overview with KPIs (orders, revenue, average order value) and a monthly revenue trend
+- State filter on the home page
+- Geography page: orders and revenue by state, with CSV download
+- Products page: top categories and unit sales by size
+- Fulfilment page: cancellation rate by fulfilment type
+- Order search by order ID
+- Parameterized SQL queries, cached results, and a pytest test suite
+
+## Screenshots
+
+| Geography | Products |
+|---|---|
+| ![Geography](docs/geography.png) | ![Products](docs/products.png) |
+
+| Fulfilment | Order search |
+|---|---|
+| ![Fulfilment](docs/fulfilment.png) | ![Order search](docs/order_search.png) |
+
+## Tech stack
+
+Python, pandas, SQLite, Streamlit, Plotly, pytest
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Raw CSV from Kaggle] --> B[Clean with pandas]
+    B --> C[(SQLite database)]
+    C --> D[Service layer: SQL queries]
+    D --> E[Streamlit pages]
+    D --> F[pytest tests]
+```
+
+```
+india-ecommerce-analytics/
+├── app.py            # home page
+├── pages/            # other Streamlit pages
+├── services/         # SQL query functions (no UI code)
+├── db/               # clean_data.py, schema.sql, init_db.py, shop.db
+├── tests/            # pytest tests
+└── docs/             # screenshots
+```
+
+## Dataset
+
+Amazon Sale Report (Amazon India) from Kaggle: [paste the dataset link]. License: [check the dataset page and write it here].
+
+Data cleaning decisions: [2-3 short points, for example "standardized column names and state spellings", "removed duplicate rows", "cancelled orders kept but excluded from revenue"].
+
+## Database design
+
+The flat CSV is split into three related tables: `orders` (one row per order), `products` (one row per SKU) and `order_items` (one row per item in an order), linked by foreign keys, with indexes on order date and ship state.
+
+## Key insights
+
+- [Insight 1: state with the most orders]
+- [Insight 2: top revenue category]
+- [Insight 3: cancellation rate by fulfilment type, with percentages]
+
+## Run it locally
+
+```bash
+git clone https://github.com/stunning-honey31/india-ecommerce-analytics.git
+cd india-ecommerce-analytics
+python -m venv venv
+venv\Scripts\activate          # Windows (Mac/Linux: source venv/bin/activate)
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The repository includes the built database (`db/shop.db`), so the app runs straight away. To rebuild it from raw data, download the dataset into `data/raw/`, then run:
+
+```bash
+python db/clean_data.py
+python db/init_db.py
+```
+
+## Run the tests
+
+```bash
+pip install pytest
+pytest
+```
+
+## What I learned
+
+[2-3 honest sentences about designing a normalized schema, writing parameterized SQL, and testing queries on an in-memory database.]

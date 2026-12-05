@@ -14,8 +14,7 @@ state = None if selected == "All" else selected
 kpi = get_kpis().iloc[0]
 c1, c2, c3 = st.columns(3)
 c1.metric("Total orders", f"{int(kpi['total_orders']):,}")
-st.write(kpi)
-c2.metric("Revenue", f"₹{kpi['total_revenue']:,.0f}")
+c2.metric("Revenue", f"₹{kpi['revenue']:,.0f}")
 c3.metric("Avg order value", f"₹{kpi['avg_order_value']:,.0f}")
 
 # Monthly revenue chart, filtered by the selected state

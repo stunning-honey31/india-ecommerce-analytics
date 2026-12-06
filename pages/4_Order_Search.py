@@ -1,7 +1,11 @@
 import streamlit as st
-from services.orders import get_order_by_id
+from services.orders import get_order_by_id, get_sample_order_ids
 
-st.title("Order Search")
+st.title("Order search")
+
+samples = get_sample_order_ids()
+st.caption("Not sure what to search? Try one of these order IDs:")
+st.code("\n".join(samples))
 
 order_id = st.text_input("Enter an order ID")
 

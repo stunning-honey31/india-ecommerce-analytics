@@ -24,3 +24,8 @@ def get_order_by_id(order_id, conn=None):
         WHERE o.order_id = ?
     """
     return run_query(query, (order_id,), conn)
+
+def get_sample_order_ids(limit=5, conn=None):
+    query = "SELECT order_id FROM orders LIMIT ?"
+    df = run_query(query, (limit,), conn)
+    return df["order_id"].tolist()

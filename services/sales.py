@@ -20,6 +20,8 @@ def get_top_categories(limit=10, conn=None):
         SELECT p.category, SUM(oi.amount) AS revenue
         FROM order_items oi
         JOIN products p ON oi.sku = p.sku
+        JOIN orders o ON oi.order_id = o.order_id
+        WHERE o.status NOT LIKE 'Cancelled%'
         GROUP BY p.category
         ORDER BY revenue DESC
         LIMIT ?

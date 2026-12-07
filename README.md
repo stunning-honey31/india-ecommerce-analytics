@@ -68,9 +68,12 @@ The flat CSV is split into three related tables: `orders` (one row per order), `
 
 ## Key insights
 
-- [Insight 1: state with the most orders]
-- [Insight 2: top revenue category]
-- [Insight 3: cancellation rate by fulfilment type, with percentages]
+## Key insights
+
+- Maharashtra has the most orders, with 17,980 completed orders (about 17% of all orders) and about ₹12.2 million in revenue. The top 5 states account for about 57% of all orders.
+- T-shirt is the top revenue category, generating about ₹35.7 million (roughly half of total revenue), about 1.8 times the second-ranked category, Shirt, at ₹19.4 million.
+- Merchant-fulfilled orders are cancelled more often than Amazon-fulfilled ones: about 17.6% of Merchant orders were cancelled, compared with about 12.9% for Amazon, a gap of nearly 5 percentage points.
+- Overall, about 14.3% of the 120,229 orders in the dataset were cancelled.
 
 ## Run it locally
 

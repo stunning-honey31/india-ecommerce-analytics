@@ -2,7 +2,7 @@
 
 An interactive dashboard for exploring Indian e-commerce sales, built with Python, SQLite and Streamlit. Raw sales data is cleaned with pandas, stored in a normalized SQL database, queried through a service layer, and shown in a multipage Streamlit app.
 
-**Live app:** http://localhost:8501/
+**Live app:** Coming soon
 
 ![Overview](docs/overview.png)
 
@@ -53,9 +53,14 @@ india-ecommerce-analytics/
 
 ## Dataset
 
-Amazon Sale Report (Amazon India) from Kaggle: [paste the dataset link]. License: [check the dataset page and write it here].
+Amazon Sale Report (Amazon India) from Kaggle: https://www.kaggle.com/datasets/arpit2712/amazonsalesreport. License: [check the dataset page and write it here].
 
-Data cleaning decisions: [2-3 short points, for example "standardized column names and state spellings", "removed duplicate rows", "cancelled orders kept but excluded from revenue"].
+Data cleaning decisions: Data cleaning decisions:
+- Standardized column names to lowercase with underscores
+- Converted order dates to a proper date format
+- Removed duplicate rows
+- Cleaned and standardized state names
+- Kept cancelled orders in the data but excluded them from revenue calculations
 
 ## Database design
 
@@ -94,4 +99,4 @@ pytest
 
 ## What I learned
 
-[2-3 honest sentences about designing a normalized schema, writing parameterized SQL, and testing queries on an in-memory database.]
+I learned how to turn a flat CSV into a normalized SQL database with primary keys, foreign keys and indexes. I wrote parameterized queries to keep the SQL safe and organized them into a service layer separate from the Streamlit pages. I also learned to test database queries with pytest using an in-memory SQLite database, and to debug real errors such as mismatched column and function names.

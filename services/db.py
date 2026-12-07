@@ -6,6 +6,7 @@ import streamlit as st
 
 DB_PATH = Path(__file__).resolve().parent.parent / "db" / "shop.db"
 
+
 def get_connection():
     return sqlite3.connect(DB_PATH, check_same_thread=False)
 

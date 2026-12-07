@@ -53,7 +53,7 @@ india-ecommerce-analytics/
 
 ## Dataset
 
-Amazon Sale Report (Amazon India) from Kaggle: https://www.kaggle.com/datasets/arpit2712/amazonsalesreport. License: [check the dataset page and write it here].
+Amazon Sale Report (Amazon India), a public dataset by arpit2712 on [Kaggle](https://www.kaggle.com/datasets/arpit2712/amazonsalesreport), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data was cleaned and restructured into a relational database for this project (changes listed below).
 
 Data cleaning decisions: Data cleaning decisions:
 - Standardized column names to lowercase with underscores
